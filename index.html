@@ -1,0 +1,904 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f4e8dc">
+<meta name="description" content="TINALESH — наращивание ресниц в Сокулуке. Основатель Тина Жакшылыкова.">
+<title>TINALESH — Lash Studio</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --cream:#f4e8dc;
+  --light:#fff8f0;
+  --beige:#e8d3bf;
+  --pink:#e9c4c8;
+  --rose:#c58f98;
+  --brown:#4a3028;
+  --dark:#291b18;
+  --gold:#d9b982;
+  --text:#49372f;
+}
+
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body {
+  margin:0;
+  background:var(--cream);
+  color:var(--text);
+  font-family:Manrope,Arial,sans-serif;
+}
+a { color:inherit; text-decoration:none; }
+button { font:inherit; }
+
+/* ШАПКА */
+
+.site-header {
+  position:absolute;
+  z-index:20;
+  top:0;
+  left:0;
+  width:100%;
+  min-height:112px;
+  padding:25px 6.5% 18px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:25px;
+  color:var(--dark);
+  background:linear-gradient(180deg,rgba(255,249,241,.97),rgba(244,232,220,.94));
+  box-shadow:0 5px 22px #281a1410;
+}
+
+.site-header:before {
+  content:"";
+  position:absolute;
+  left:0;
+  right:0;
+  top:0;
+  height:14px;
+  background:repeating-linear-gradient(115deg,#52634a 0 13px,#697956 13px 22px,#43543d 22px 34px);
+}
+
+.site-header:after {
+  content:"✦ · ✧ · ✦ · ✧ · ✦ · ✧ · ✦";
+  position:absolute;
+  top:10px;
+  left:0;
+  width:100%;
+  text-align:center;
+  color:#e7bd76;
+  font-size:14px;
+  letter-spacing:clamp(8px,3vw,30px);
+  text-shadow:0 0 8px #f5cf8c;
+  pointer-events:none;
+}
+
+.brand {
+  position:relative;
+  z-index:2;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  line-height:1;
+}
+
+.brand-name {
+  font:700 clamp(27px,3vw,39px) 'Cormorant Garamond',serif;
+  letter-spacing:5px;
+}
+
+.brand-sub {
+  font:500 9px Manrope,sans-serif;
+  letter-spacing:4px;
+  margin-top:5px;
+}
+
+.desktop-nav {
+  display:flex;
+  align-items:center;
+  gap:clamp(15px,2.5vw,35px);
+  font-size:10px;
+  letter-spacing:1.2px;
+  text-transform:uppercase;
+}
+
+.desktop-nav a {
+  padding:10px 0;
+  position:relative;
+}
+
+.desktop-nav a:after {
+  content:"";
+  position:absolute;
+  left:0;
+  bottom:3px;
+  width:0;
+  height:1px;
+  background:var(--rose);
+  transition:.25s;
+}
+
+.desktop-nav a:hover:after { width:100%; }
+
+.header-book {
+  position:relative;
+  z-index:2;
+  background:#92745d;
+  color:white;
+  border-radius:30px;
+  padding:14px 22px;
+  font-size:11px;
+  letter-spacing:.8px;
+  white-space:nowrap;
+  box-shadow:0 5px 15px #4b302522;
+  transition:.25s;
+}
+
+.header-book:hover {
+  background:#745746;
+  transform:translateY(-2px);
+}
+
+/* БУРГЕР-МЕНЮ */
+
+.burger {
+  display:none;
+  position:relative;
+  z-index:25;
+  width:45px;
+  height:45px;
+  border:1px solid #b99c87;
+  border-radius:50%;
+  background:#fff8f0;
+  color:var(--brown);
+  cursor:pointer;
+  align-items:center;
+  justify-content:center;
+}
+
+.burger-lines {
+  width:19px;
+  height:14px;
+  position:relative;
+}
+
+.burger-lines span {
+  position:absolute;
+  left:0;
+  width:100%;
+  height:1.8px;
+  background:currentColor;
+  transition:.25s;
+}
+
+.burger-lines span:nth-child(1) { top:1px; }
+.burger-lines span:nth-child(2) { top:6px; }
+.burger-lines span:nth-child(3) { top:11px; }
+
+.burger.active .burger-lines span:nth-child(1) {
+  top:6px;
+  transform:rotate(45deg);
+}
+
+.burger.active .burger-lines span:nth-child(2) {
+  opacity:0;
+}
+
+.burger.active .burger-lines span:nth-child(3) {
+  top:6px;
+  transform:rotate(-45deg);
+}
+
+.mobile-menu {
+  display:none;
+  position:absolute;
+  z-index:19;
+  top:0;
+  right:0;
+  width:min(340px,86vw);
+  height:100vh;
+  padding:125px 35px 35px;
+  background:#fff8f0;
+  box-shadow:-15px 0 50px #281a1426;
+  flex-direction:column;
+  gap:0;
+  transform:translateX(110%);
+  transition:transform .35s ease;
+}
+
+.mobile-menu.open { transform:translateX(0); }
+
+.mobile-menu a {
+  padding:19px 0;
+  border-bottom:1px solid #ead9cc;
+  font:500 24px 'Cormorant Garamond',serif;
+  color:var(--brown);
+}
+
+.mobile-menu .mobile-book {
+  margin-top:25px;
+  text-align:center;
+  background:#92745d;
+  color:#fff;
+  border:0;
+  border-radius:30px;
+  font:600 12px Manrope,sans-serif;
+  letter-spacing:1px;
+}
+
+.menu-overlay {
+  display:none;
+  position:fixed;
+  z-index:18;
+  inset:0;
+  background:#21171380;
+  opacity:0;
+  transition:opacity .3s;
+}
+
+.menu-overlay.show {
+  display:block;
+  opacity:1;
+}
+
+/* ГЛАВНЫЙ ЭКРАН */
+
+.hero {
+  min-height:100vh;
+  position:relative;
+  overflow:hidden;
+  color:#fff9f5;
+  background:
+    linear-gradient(90deg,rgba(47,32,27,.79),rgba(75,51,47,.25)),
+    url('https://images.unsplash.com/photo-1583001809873-a128495da465?auto=format&fit=crop&w=2000&q=90') center/cover;
+}
+
+.hero:after {
+  content:"";
+  position:absolute;
+  inset:auto 0 0;
+  height:135px;
+  background:linear-gradient(transparent,var(--cream));
+  pointer-events:none;
+}
+
+.hero-content {
+  position:relative;
+  z-index:2;
+  max-width:760px;
+  padding:clamp(190px,24vh,260px) 8% 170px;
+}
+
+.eyebrow,.kicker {
+  color:#f0cbd0;
+  letter-spacing:4px;
+  text-transform:uppercase;
+  font-size:10px;
+  font-weight:600;
+}
+
+h1 {
+  font:500 clamp(65px,11vw,126px)/.86 'Cormorant Garamond',serif;
+  margin:24px 0;
+  letter-spacing:1px;
+}
+
+h1 span {
+  display:block;
+  color:#f0cbd0;
+  font-style:italic;
+  margin-left:7vw;
+}
+
+.hero-content p {
+  max-width:450px;
+  font-size:15px;
+  line-height:1.9;
+  color:#fff0e9;
+}
+
+.button {
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  margin-top:24px;
+  padding:16px 27px;
+  border-radius:40px;
+  background:var(--pink);
+  color:#503b37;
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:1px;
+  transition:.25s;
+}
+
+.button:hover {
+  transform:translateY(-3px);
+  box-shadow:0 12px 30px #0002;
+}
+
+/* ГИРЛЯНДА */
+
+.garland {
+  position:absolute;
+  z-index:2;
+  top:0;
+  left:0;
+  width:100%;
+  height:90px;
+  pointer-events:none;
+}
+
+.garland:before {
+  content:"";
+  position:absolute;
+  left:-2%;
+  top:-38px;
+  width:104%;
+  height:90px;
+  border-bottom:2px solid #879078;
+  border-radius:0 0 50% 50%;
+}
+
+.lights {
+  position:absolute;
+  top:35px;
+  left:0;
+  width:100%;
+  display:flex;
+  justify-content:space-around;
+}
+
+.bulb {
+  width:9px;
+  height:13px;
+  border-radius:50%;
+  background:#ffe3a8;
+  box-shadow:0 0 13px 4px #ffe3a888;
+  animation:glow 1.8s infinite alternate;
+}
+
+.bulb:nth-child(3n) {
+  background:#f0b9c5;
+  box-shadow:0 0 13px 4px #f0b9c588;
+  animation-delay:.7s;
+}
+
+@keyframes glow {
+  to { opacity:.55; filter:brightness(.8); }
+}
+
+/* СНЕГ */
+
+.snow {
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  z-index:1;
+  background-image:
+    radial-gradient(2px 2px at 20px 30px,#fff9 98%,transparent),
+    radial-gradient(2px 2px at 90px 110px,#fff8 98%,transparent);
+  background-size:220px 180px;
+  animation:snow 18s linear infinite;
+  opacity:.5;
+}
+
+@keyframes snow {
+  to { background-position:0 500px; }
+}
+
+/* СЕКЦИИ */
+
+section { padding:85px 7%; }
+
+.intro {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:8%;
+  align-items:center;
+  background:var(--cream);
+}
+
+.photo {
+  min-height:420px;
+  border-radius:48% 48% 8px 8px;
+  background:url('https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?auto=format&fit=crop&w=1000&q=85') center/cover;
+  box-shadow:18px 18px 0 var(--pink);
+}
+
+.copy { max-width:520px; }
+
+.copy .kicker,.details .kicker,.location .kicker {
+  color:var(--rose);
+}
+
+h2 {
+  font:500 clamp(42px,6vw,66px)/1 'Cormorant Garamond',serif;
+  color:var(--brown);
+  margin:16px 0;
+}
+
+.copy p,.details p,.location p {
+  font-size:14px;
+  line-height:2;
+  color:#786963;
+}
+
+.signature {
+  font:italic 27px 'Cormorant Garamond',serif;
+  color:var(--rose);
+  margin-top:20px;
+}
+
+/* ИНФОРМАЦИЯ */
+
+.details {
+  background:#f2e5dc;
+  text-align:center;
+}
+
+.detail-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
+  max-width:1000px;
+  margin:38px auto 0;
+}
+
+.detail {
+  padding:27px 22px;
+  background:#fffaf6;
+  border:1px solid #ead6d2;
+  border-radius:8px;
+}
+
+.symbol {
+  font-size:25px;
+  color:var(--rose);
+}
+
+.detail h3 {
+  font:600 25px 'Cormorant Garamond',serif;
+  color:var(--brown);
+  margin:13px 0 8px;
+}
+
+.detail p {
+  font-size:13px;
+  margin:0;
+}
+
+.price-note {
+  max-width:650px;
+  margin:30px auto 0;
+  padding:18px 22px;
+  border:1px solid #d9b5b4;
+  background:#fbf2ef;
+  border-radius:8px;
+  color:#684e49;
+  font-size:14px;
+  line-height:1.8;
+}
+
+/* АДРЕС */
+
+.location {
+  background:#fffaf6;
+  text-align:center;
+}
+
+.location p { margin:8px 0; }
+.location strong { color:var(--brown); }
+
+/* КОНТАКТЫ */
+
+.contact {
+  background:linear-gradient(135deg,#6b5149,#9a7775);
+  color:#fff;
+  text-align:center;
+  position:relative;
+  overflow:hidden;
+}
+
+.contact h2 { color:#fff8f4; }
+
+.contact p {
+  color:#f5e8e5;
+  line-height:1.9;
+  font-size:14px;
+}
+
+.contact .kicker { color:#f3d1d3; }
+
+.contact-links {
+  display:flex;
+  justify-content:center;
+  gap:14px;
+  flex-wrap:wrap;
+  margin-top:28px;
+}
+
+.contact-link {
+  padding:15px 22px;
+  border:1px solid #fff8;
+  border-radius:40px;
+  color:#fff;
+  font-size:13px;
+  font-weight:600;
+}
+
+footer {
+  background:#392a29;
+  color:#e8d9d4;
+  text-align:center;
+  padding:25px 15px;
+  font-size:11px;
+  letter-spacing:1px;
+}
+
+.tree {
+  position:absolute;
+  right:6%;
+  bottom:8px;
+  font-size:100px;
+  opacity:.13;
+}
+
+/* МОБИЛЬНАЯ ВЕРСИЯ */
+
+@media(max-width:850px) {
+  .desktop-nav,.header-book { display:none; }
+  .burger { display:flex; }
+  .mobile-menu { display:flex; }
+
+  .site-header {
+    min-height:95px;
+    padding:23px 6% 15px;
+  }
+
+  .hero-content { padding:200px 7% 150px; }
+
+  .intro { grid-template-columns:1fr; }
+
+  .photo {
+    min-height:340px;
+    order:2;
+  }
+
+  .detail-grid { grid-template-columns:1fr; }
+}
+
+@media(max-width:520px) {
+  .brand-name { font-size:27px; }
+  .brand-sub { font-size:8px; }
+  .hero { background-position:58% center; }
+  .hero-content { padding-top:190px; }
+  .hero-content p { font-size:14px; }
+  section { padding:68px 6%; }
+  .photo { min-height:290px; }
+  .tree { font-size:75px; }
+  .contact-link {
+    width:100%;
+    max-width:330px;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *,*:before,*:after {
+    scroll-behavior:auto!important;
+    animation:none!important;
+    transition:none!important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header class="site-header">
+
+  <a class="brand" href="#home" aria-label="TINALESH — главная">
+    <span class="brand-name">TINALESH</span>
+    <span class="brand-sub">LASH STUDIO</span>
+  </a>
+
+  <nav class="desktop-nav" aria-label="Главная навигация">
+    <a href="#about">О мастере</a>
+    <a href="#services">Информация</a>
+    <a href="#location">Адрес</a>
+    <a href="#contact">Контакты</a>
+  </nav>
+
+  <a class="header-book" href="https://wa.me/996707988944?text=Здравствуйте!%20Хочу%20записаться%20на%20ресницы.">
+    ♧ Записаться
+  </a>
+
+  <button class="burger" id="burger" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobileMenu">
+    <span class="burger-lines">
+      <span></span>
+      <span></span>
+      <span></span>
+    </span>
+  </button>
+
+</header>
+
+<div class="menu-overlay" id="menuOverlay"></div>
+
+<nav class="mobile-menu" id="mobileMenu" aria-label="Мобильное меню">
+  <a href="#about">О мастере</a>
+  <a href="#services">Информация</a>
+  <a href="#location">Адрес</a>
+  <a href="#contact">Контакты</a>
+
+  <a class="mobile-book" href="https://wa.me/996707988944?text=Здравствуйте!%20Хочу%20записаться%20на%20ресницы.">
+    ЗАПИСАТЬСЯ В WHATSAPP ↗
+  </a>
+</nav>
+
+<main>
+
+<!-- ГЛАВНЫЙ ЭКРАН -->
+
+<div class="hero" id="home">
+
+  <div class="garland">
+    <div class="lights">
+      <i class="bulb"></i>
+      <i class="bulb"></i>
+      <i class="bulb"></i>
+      <i class="bulb"></i>
+      <i class="bulb"></i>
+      <i class="bulb"></i>
+      <i class="bulb"></i>
+      <i class="bulb"></i>
+      <i class="bulb"></i>
+      <i class="bulb"></i>
+      <i class="bulb"></i>
+      <i class="bulb"></i>
+      <i class="bulb"></i>
+      <i class="bulb"></i>
+      <i class="bulb"></i>
+    </div>
+  </div>
+
+  <div class="snow"></div>
+
+  <div class="hero-content">
+
+    <div class="eyebrow">LASH STUDIO · СОКУЛУК</div>
+
+    <h1>
+      Твоя красота
+      <span>в деталях ♡</span>
+    </h1>
+
+    <p>
+      Выразительный взгляд, нежная атмосфера и ресницы,
+      созданные подчеркнуть именно твою красоту.
+    </p>
+
+    <a class="button" href="https://wa.me/996707988944?text=Здравствуйте!%20Хочу%20записаться%20на%20ресницы.">
+      ◉ ЗАПИСАТЬСЯ В WHATSAPP ↗
+    </a>
+
+  </div>
+</div>
+
+<!-- О МАСТЕРЕ -->
+
+<section class="intro" id="about">
+
+  <div class="photo" role="img" aria-label="Атмосферное фото beauty-студии"></div>
+
+  <div class="copy">
+
+    <div class="kicker">ДОБРО ПОЖАЛОВАТЬ В TINALESH</div>
+
+    <h2>Красота начинается с заботы</h2>
+
+    <p>
+      Меня зовут Тина Жакшылыкова, я основатель TINALESH.
+      Для меня важно, чтобы каждая девушка чувствовала себя
+      красивой, уверенной и особенной.
+    </p>
+
+    <p>
+      Подберём подходящий эффект и желаемый объём,
+      учитывая твои пожелания. Буду рада видеть тебя!
+    </p>
+
+    <div class="signature">С любовью, Тина ♡</div>
+
+  </div>
+</section>
+
+<!-- ИНФОРМАЦИЯ -->
+
+<section class="details" id="services">
+
+  <div class="kicker">НЕМНОГО О ЗАПИСИ</div>
+
+  <h2>Всё для твоего комфорта</h2>
+
+  <div class="detail-grid">
+
+    <article class="detail">
+      <div class="symbol">♡</div>
+      <h3>Индивидуальный подход</h3>
+      <p>Обсудим желаемый эффект и подберём подходящий вариант.</p>
+    </article>
+
+    <article class="detail">
+      <div class="symbol">✧</div>
+      <h3>Стоимость</h3>
+      <p>Цена зависит от выбранной процедуры и пожеланий.</p>
+    </article>
+
+    <article class="detail">
+      <div class="symbol">⌖</div>
+      <h3>Удобная запись</h3>
+      <p>Напиши в WhatsApp, чтобы уточнить свободное время.</p>
+    </article>
+
+  </div>
+
+  <div class="price-note">
+    <strong>По цене можно договориться!</strong>
+    <br>
+    Напиши мне — обсудим подходящий вариант и стоимость.
+  </div>
+
+</section>
+
+<!-- АДРЕС -->
+
+<section class="location" id="location">
+
+  <div class="kicker">ГДЕ МЕНЯ НАЙТИ</div>
+
+  <h2>Я нахожусь в Сокулуке</h2>
+
+  <p>
+    Запись и подробности о месте проведения процедуры —
+    в WhatsApp или Instagram.
+  </p>
+
+  <p><strong>Сокулук, Кыргызстан</strong></p>
+
+</section>
+
+<!-- КОНТАКТЫ -->
+
+<section class="contact" id="contact">
+
+  <div class="kicker">БУДЕМ НА СВЯЗИ</div>
+
+  <h2>Запишись на ресницы</h2>
+
+  <p>
+    Напиши мне, чтобы узнать стоимость, задать вопросы
+    или выбрать удобное время.
+  </p>
+
+  <div class="contact-links">
+
+    <a class="contact-link"
+       href="https://wa.me/996707988944?text=Здравствуйте,%20Тина!%20Хочу%20узнать%20насчёт%20записи%20на%20ресницы.">
+      WhatsApp · +996 707 988 944
+    </a>
+
+    <a class="contact-link"
+       href="https://www.instagram.com/tinaleshl?hvrq=b2t5bjE2YmhoZjZ5&utm_source=qr"
+       target="_blank"
+       rel="noopener noreferrer">
+      Instagram · @tinaleshl
+    </a>
+
+  </div>
+
+  <div class="tree">🎄</div>
+
+</section>
+
+</main>
+
+<footer>
+  © <span id="year">2026</span>
+  TINALESH · ОСНОВАТЕЛЬ ТИНА ЖАКШЫЛЫКОВА · С ЛЮБОВЬЮ ♡
+</footer>
+
+<script>
+
+// БУРГЕР-МЕНЮ
+
+const burger = document.getElementById('burger');
+const menu = document.getElementById('mobileMenu');
+const overlay = document.getElementById('menuOverlay');
+
+function setMenu(open) {
+
+  burger.classList.toggle('active',open);
+  menu.classList.toggle('open',open);
+  overlay.classList.toggle('show',open);
+
+  burger.setAttribute('aria-expanded',String(open));
+
+  burger.setAttribute(
+    'aria-label',
+    open ? 'Закрыть меню' : 'Открыть меню'
+  );
+
+  document.body.style.overflow = open ? 'hidden' : '';
+
+}
+
+burger.addEventListener('click',() => {
+  setMenu(!menu.classList.contains('open'));
+});
+
+overlay.addEventListener('click',() => {
+  setMenu(false);
+});
+
+menu.querySelectorAll('a').forEach(link => {
+  link.addEventListener('click',() => setMenu(false));
+});
+
+document.addEventListener('keydown',e => {
+  if(e.key === 'Escape') setMenu(false);
+});
+
+// АВТОМАТИЧЕСКИЙ ГОД
+
+document.getElementById('year').textContent =
+  new Date().getFullYear();
+
+// АНИМАЦИЯ ПОЯВЛЕНИЯ БЛОКОВ
+
+const revealItems = document.querySelectorAll(
+  '.detail,.copy,.photo'
+);
+
+if('IntersectionObserver' in window) {
+
+  revealItems.forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(18px)';
+    el.style.transition =
+      'opacity .7s ease, transform .7s ease';
+  });
+
+  const observer = new IntersectionObserver(entries => {
+
+    entries.forEach(entry => {
+
+      if(entry.isIntersecting) {
+
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+
+        observer.unobserve(entry.target);
+
+      }
+
+    });
+
+  },{threshold:.12});
+
+  revealItems.forEach(el => observer.observe(el));
+
+} else {
+
+  revealItems.forEach(el => el.style.opacity = '1');
+
+}
+
+</script>
+
+</body>
+</html>
